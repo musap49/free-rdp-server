@@ -12,4 +12,16 @@ jobs:
           net localgroup administrators kamel123 /add
           Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name 'fDenyTSConnections' -Value 0
           Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-          ssh -T -p 443 -R0:127.0.0.1:3389 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 FWF8WVdFrRm+tcp@free.pinggy.io
+          $psi = New-Object System.Diagnostics.ProcessStartInfo
+          $psi.FileName = "ssh.exe"
+          $psi.Arguments = "-tt -p 443 -R0:127.0.0.1:3389 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 FWF8WVdFrRm+tcp@free.pinggy.io"
+          $psi.RedirectStandardOutput = $true
+          $psi.RedirectStandardError = $true
+          $psi.UseShellExecute = $false
+          $p = [System.Diagnostics.Process]::Start($psi)
+          Start-Sleep -Seconds 6
+          $out = ""
+          while ($p.StandardOutput.Peek() -gt -1) { $out += [char]$p.StandardOutput.Read() }
+          Write-Host "=== YOUR SERVER LINK ==="
+          Write-Host ($out -replace "`e\[[0-9;]*[a-zA-Z]", "")
+          $p.WaitForExit()
