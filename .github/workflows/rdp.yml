@@ -6,11 +6,11 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Download ngrok
+      - name: Download and Setup ngrok
         run: |
           Invoke-WebRequest https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-stable-windows-amd64.zip -OutFile ngrok.zip
-          Expand-Archive ngrok.zip
-          ./ngrok.exe authtoken YOUR_AUTH_TOKEN
+          Expand-Archive -Path ngrok.zip -DestinationPath . -Force
+          ./ngrok.exe config add-authtoken ${{ secrets.NGROK_AUTH_TOKEN }}
 
       - name: Enable RDP
         run: |
