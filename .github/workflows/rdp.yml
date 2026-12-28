@@ -6,11 +6,7 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Start VPS
-        run: |
-          net user kamel123 MyStrong123 /add
-          net localgroup administrators kamel123 /add
-          Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name 'fDenyTSConnections' -Value 0
-          Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-          choco install bore-cli -y
-          bore local 3389 --to bore.pub
+- name: Start RDP Tunnel via Pinggy
+  run: |
+    ssh -p 443 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -R0:localhost:3389 tcp@a.pinggy.io
+
