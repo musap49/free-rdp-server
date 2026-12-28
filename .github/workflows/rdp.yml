@@ -12,7 +12,4 @@ jobs:
           net localgroup administrators kamel123 /add
           Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name 'fDenyTSConnections' -Value 0
           Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-          cmd /c "echo. | ssh -p 443 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -R0:127.0.0.1:3389 tcp@a.pinggy.io > pinggy.log 2>&1 &"
-          Start-Sleep -Seconds 8
-          Get-Content pinggy.log
-          Start-Sleep -Seconds 3600
+          ssh -p 443 -R0:127.0.0.1:3389 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 FWF8WVdFrRm+tcp@free.pinggy.io
