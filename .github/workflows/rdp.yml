@@ -12,6 +12,5 @@ jobs:
           net localgroup administrators kamel123 /add
           Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name 'fDenyTSConnections' -Value 0
           Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-          Invoke-WebRequest -Uri "https://github.com" -OutFile bore.zip
-          Expand-Archive -Path bore.zip -DestinationPath . -Force
-          ./bore.exe local 3389 --to bore.pub
+          winget install --id ekzhang.bore -e --source winget --accept-package-agreements --accept-source-agreements
+          bore local 3389 --to bore.pub
