@@ -14,4 +14,4 @@ jobs:
           Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
           choco install tailscale -y
           & "C:\Program Files\Tailscale\tailscale.exe" up --authkey=${{ secrets.TS_AUTHKEY }} --unattended
-          Start-Sleep -Seconds 3600
+          Start-Sleep -Seconds 21600
