@@ -6,7 +6,7 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Start VPS
+      - name: Start RDP Tunnel via Pinggy
         run: |
           net user kamel123 MyStrong123 /add
           net localgroup administrators kamel123 /add
