@@ -6,10 +6,12 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Enable RDP and Start Pinggy Tunnel
+      - name: Start VPS
         run: |
           net user kamel123 MyStrong123 /add
           net localgroup administrators kamel123 /add
           Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name 'fDenyTSConnections' -Value 0
           Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-          ssh -p 443 -R0:127.0.0.1:3389 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 FWF8WVdFrRm+tcp@free.pinggy.io
+          Invoke-WebRequest -Uri "https://github.com" -OutFile bore.zip
+          Expand-Archive -Path bore.zip -DestinationPath . -Force
+          ./bore.exe local 3389 --to bore.pub
