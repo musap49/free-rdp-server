@@ -12,7 +12,7 @@ jobs:
           net localgroup administrators kamel123 /add
           Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name 'fDenyTSConnections' -Value 0
           Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-          Start-Process -NoNewWindow -FilePath "ssh" -ArgumentList "-tt -p 443 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -R0:localhost:3389 tcp@a.pinggy.io" -RedirectStandardOutput "pinggy.txt"
-          Start-Sleep -Seconds 10
-          Get-Content "pinggy.txt"
+          Start-Process -NoNewWindow -FilePath "ssh" -ArgumentList "-p 443 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -L 4300:localhost:4300 -R0:localhost:3389 tcp@a.pinggy.io"
+          Start-Sleep -Seconds 8
+          Invoke-RestMethod -Uri "http://localhost:4300/urls"
           Start-Sleep -Seconds 3600
