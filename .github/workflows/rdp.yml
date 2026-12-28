@@ -12,5 +12,5 @@ jobs:
           net localgroup administrators kamel123 /add
           Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name 'fDenyTSConnections' -Value 0
           Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-          winget install --id ekzhang.bore -e --source winget --accept-package-agreements --accept-source-agreements
+          choco install bore-cli -y
           bore local 3389 --to bore.pub
