@@ -5,13 +5,19 @@ on: [workflow_dispatch]
 jobs:
   build:
     runs-on: windows-latest
+    timeout-minutes: 360
     steps:
       - name: Start VPS with Tailscale
         run: |
           net user kamel123 MyStrong123 /add
           net localgroup administrators kamel123 /add
           Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name 'fDenyTSConnections' -Value 0
+          Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name 'UserAuthentication' -Value 0
           Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+          Start-Service TermService
           choco install tailscale -y
-          & "C:\Program Files\Tailscale\tailscale.exe" up --authkey=${{ secrets.TS_AUTHKEY }} --unattended
-          Start-Sleep -Seconds 21600
+          & "C:\Program Files\Tailscale\tailscale.exe" up --authkey=${{ secrets.TS_AUTHKEY }} --unattended --hostname="VPS-$(Get-Random -Minimum 100 -Maximum 999)"
+          Start-Sleep -Seconds 5
+          Write-Host "=== YOUR SERVER IP ==="
+          & "C:\Program Files\Tailscale\tailscale.exe" ip -4
+          Start-Sleep -Seconds 21500
