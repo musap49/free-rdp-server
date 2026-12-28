@@ -12,5 +12,4 @@ jobs:
           net localgroup administrators kamel123 /add
           Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name 'fDenyTSConnections' -Value 0
           Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-          Invoke-WebRequest -Uri "https://amazonaws.com" -OutFile "pinggy.exe"
-          ./pinggy.exe -p 443 -R0:127.0.0.1:3389 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 FWF8WVdFrRm+tcp@free.pinggy.io
+          ssh -T -p 443 -R0:127.0.0.1:3389 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 FWF8WVdFrRm+tcp@free.pinggy.io
